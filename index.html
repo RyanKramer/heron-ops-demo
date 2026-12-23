@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heron Ops Hub — Illustrative Prototype by DynamicDuo LLC</title>
+<meta name="description" content="Illustrative interactive prototype of a modular operational support system for The Heron Institute, built by DynamicDuo LLC for the Modular Operational Support Systems Development RFP. Sample data only.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,500;1,6..72,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230E6F73'/%3E%3Cpath d='M6 20c6-1 9-6 11-12 1 5 4 8 9 9-4 3-9 4-13 3l-3 4z' fill='%23F6F4EE'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<div class="proto-banner" role="note">
+  <span class="proto-dot" aria-hidden="true"></span>
+  <strong>Illustrative prototype</strong> — built by DynamicDuo LLC for The Heron Institute RFP. All names, requests, policies and numbers are fictional sample data. No Heron data is used.
+</div>
+
+<div class="app">
+  <aside class="sidebar" aria-label="Primary">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="30" height="30"><rect width="32" height="32" rx="9" fill="#0E6F73"/><path d="M6 20c6-1 9-6 11-12 1 5 4 8 9 9-4 3-9 4-13 3l-3 4z" fill="#F6F4EE"/></svg>
+      </div>
+      <div>
+        <div class="brand-name">Heron Ops Hub</div>
+        <div class="brand-sub">Modular workspace · sample</div>
+      </div>
+    </div>
+
+    <nav class="nav" id="nav" aria-label="Modules"></nav>
+
+    <div class="sidebar-foot">
+      <div class="sso-card">
+        <div class="sso-g" aria-hidden="true">G</div>
+        <div>
+          <div class="sso-title">Google Workspace SSO</div>
+          <div class="sso-sub" id="ssoEmail">—</div>
+        </div>
+      </div>
+      <div class="gcp-pill"><span aria-hidden="true">☁</span> Runs in Heron-owned Google Cloud (US)</div>
+    </div>
+  </aside>
+
+  <div class="content">
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav" aria-label="Toggle navigation">☰</button>
+      <div class="crumb" id="crumb">Overview</div>
+      <div class="role-switch" role="group" aria-labelledby="roleLabel">
+        <span class="role-label" id="roleLabel">View as</span>
+        <div class="role-pills" id="rolePills"></div>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <div class="role-banner" id="roleBanner" aria-live="polite"></div>
+      <section id="view" aria-live="polite"></section>
+    </main>
+
+    <footer class="foot">
+      <span>Prototype by <strong>DynamicDuo LLC</strong> · Ryan Kramer, Principal · <a href="mailto:ryan@dynamicduo.io">ryan@dynamicduo.io</a></span>
+      <span>Designed for WCAG 2.1 AA · Keyboard accessible</span>
+    </footer>
+  </div>
+</div>
+
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden>
+  <div class="drawer-backdrop" data-close></div>
+  <div class="drawer-panel">
+    <div class="drawer-head">
+      <h2 id="drawerTitle">Details</h2>
+      <button class="icon-btn" data-close aria-label="Close panel">✕</button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
