@@ -12,9 +12,9 @@ modules: [
   { id:"qa",        label:"Policy Q&A",          icon:"✦", group:"Modules", roles:["teacher","ops","admin","super"] },
   { id:"forms",     label:"Forms Migration",     icon:"⇄", group:"Modules", roles:["teacher","ops","admin","super"] },
   { id:"approvals", label:"Approvals",           icon:"✓", group:"Modules", roles:["ops","admin","super"] },
-  { id:"future1",   label:"Facilities (future)", icon:"⌂", group:"Future modules", locked:true },
-  { id:"future2",   label:"Purchasing (future)", icon:"▤", group:"Future modules", locked:true },
-  { id:"admin",     label:"Users & Roles",       icon:"⚙", group:"Administration", roles:["super"] },
+  { id:"future1",   label:"Facilities (future)", icon:"⌂", group:"Future modules", phase2:true },
+  { id:"future2",   label:"Purchasing (future)", icon:"▤", group:"Future modules", phase2:true },
+  { id:"admin",     label:"Users & Roles",       icon:"⚙", group:"Administration", roles:["teacher","ops","admin","super"] },
   { id:"arch",      label:"GCP Architecture",    icon:"☁", group:"Administration", roles:["teacher","ops","admin","super"] }
 ],
 requests: [
@@ -113,3 +113,22 @@ arch: [
     { id:"logs", k:"OPS", t:"Cloud Logging & Monitoring", d:"Access logs · uptime checks · alerts", detail:"Cloud Audit Logs and application access logs record who accessed what. Uptime checks and alerting support the SLA commitments; Secret Manager holds credentials; Artifact Registry and Cloud Build deploy from the Heron-owned source repository." } ] }
 ]
 };
+
+
+window.HERON.facilitiesOrders = [
+  { id:"FAC-204", site:"Learning Lab (sample)", area:"Room 104 — STEM Lab", issue:"HVAC thermostat sensor reading 4°F low", priority:"High", status:"Open", assigned:"Facilities Vendor A", scheduled:"Dec 24, 9:00 AM" },
+  { id:"FAC-203", site:"Learning Lab (sample)", area:"Main Entrance", issue:"Keycard badge reader intermittent on Door B", priority:"High", status:"Scheduled", assigned:"Security Controls", scheduled:"Dec 24, 1:30 PM" },
+  { id:"FAC-202", site:"Central Office (sample)", area:"Conference Room 2", issue:"Mount wall whiteboard & acoustic panels", priority:"Normal", status:"Scheduled", assigned:"Ops Maintenance", scheduled:"Dec 29, 10:00 AM" },
+  { id:"FAC-201", site:"Learning Lab (sample)", area:"Commons Lighting", issue:"Replace 3 LED ballast fixtures", priority:"Low", status:"Completed", assigned:"Ops Maintenance", scheduled:"Dec 19, 2:00 PM" }
+];
+window.HERON.roomBookings = [
+  { room:"Learning Lab — Conf Room A", date:"Jan 5, 2027", time:"9:00 AM – 11:00 AM", host:"Curriculum Team (sample)", status:"Confirmed" },
+  { room:"Learning Lab — STEM Studio", date:"Jan 6, 2027", time:"1:00 PM – 3:30 PM", host:"Student Orientation (sample)", status:"Confirmed" },
+  { room:"Central Office — Board Room", date:"Jan 8, 2027", time:"10:00 AM – 12:00 PM", host:"Ops Leadership (sample)", status:"Pending Setup" }
+];
+window.HERON.purchasingReqs = [
+  { id:"PO-3018", item:"12x USB-C Instructor Headsets (Replacement Stock)", requester:"Sample Ops Staff B", gl:"5210 — Instructional Tech", amount:684, route:"School Admin → Finance", budget:"Within Budget", status:"Pending Finance" },
+  { id:"PO-3017", item:"Annual Canvas / LMS Connector License Renewal", requester:"Sample School Admin", gl:"5400 — Software Subscriptions", amount:3450, route:"School Admin → Finance → Executive", budget:"Within Budget", status:"Pending Executive" },
+  { id:"PO-3016", item:"Ergonomic Desk Mats & Cable Kits (Learning Lab)", requester:"Sample Teacher A", gl:"5120 — Classroom Supplies", amount:245, route:"School Admin", budget:"Within Budget", status:"Approved" },
+  { id:"PO-3015", item:"Backup Fiber Failover Router Hardware", requester:"Sample Ops Staff B", gl:"5230 — Network Infrastructure", amount:1290, route:"School Admin → Finance", budget:"Review Required", status:"Pending Finance" }
+];

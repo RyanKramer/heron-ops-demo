@@ -2,7 +2,7 @@
 (function(){
 "use strict";
 const D = window.HERON;
-const state = { role:"admin", view:"overview", filter:"All", q:"", chat:[], form:"leave", arch:"core", approvals: JSON.parse(JSON.stringify(D.approvals)), requests: JSON.parse(JSON.stringify(D.requests)), submissions: [] };
+const state = { facFilter:"All", poSimAmt:750, poSimCat:"Instructional Tech",  role:"admin", view:"overview", filter:"All", q:"", chat:[], form:"leave", arch:"core", approvals: JSON.parse(JSON.stringify(D.approvals)), requests: JSON.parse(JSON.stringify(D.requests)), submissions: [] };
 const $ = (s, r=document) => r.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const role = () => D.roles[state.role];
@@ -20,6 +20,7 @@ function renderNav(){
     let badge="";
     if(m.id==="support"){ const n = visibleRequests().filter(r=>r.status!=="Resolved").length; badge='<span class="nav-badge">'+n+'</span>'; }
     if(m.id==="approvals"){ const n = pendingApprovals().length; badge = n? '<span class="nav-badge">'+n+'</span>':""; }
+    if(m.phase2){ badge = '<span class="nav-badge">P2</span>'; }
     html += '<button class="nav-item" data-view="'+m.id+'"'+(state.view===m.id?' aria-current="page"':'')+'><span class="nav-ico" aria-hidden="true">'+m.icon+'</span>'+esc(m.label)+badge+'</button>';
   });
   nav.innerHTML = html;
@@ -79,8 +80,8 @@ overview(){
   + modCard("✦","Policy Q&A","Answers grounded in approved policies — every answer cites its source section.","qa","Included")
   + modCard("⇄","Forms Migration","Google Forms rebuilt as validated workflows with approvals and audit trails.","forms","Up to 20")
   + '</div><h2 style="margin-top:18px">Future modules</h2><p class="hint" style="margin-top:-4px">Added in later phases by mutual written agreement, reusing the core provisioning, permissions and approval engine.</p><div class="grid g3">'
-  + '<div class="card mod locked"><span class="chip lock">Planned</span><h3>⌂ Facilities</h3><div class="hint">Work orders & room scheduling</div></div>'
-  + '<div class="card mod locked"><span class="chip lock">Planned</span><h3>▤ Purchasing</h3><div class="hint">Requisitions & budget checks</div></div>'
+  + '<div class="card mod tint"><span class="chip amber" style="margin-bottom:6px">Phase 2 Preview</span><h3>⌂ Facilities</h3><div class="hint" style="margin-bottom:10px">Work orders &amp; room scheduling</div><button class="btn sm" data-go="future1">Preview →</button></div>'
+  + '<div class="card mod tint"><span class="chip amber" style="margin-bottom:6px">Phase 2 Preview</span><h3>▤ Purchasing</h3><div class="hint" style="margin-bottom:10px">Requisitions &amp; budget checks</div><button class="btn sm" data-go="future2">Preview →</button></div>'
   + '<div class="card mod locked"><span class="chip lock">Phase 2+</span><h3>＋ Your module</h3><div class="hint">Co-designed with Heron staff</div></div>'
   + '</div></div>'
   + '<div class="card indigo"><h2>Design-approval gate</h2><div class="steps" style="flex-direction:column">'
@@ -139,9 +140,56 @@ approvals(){
     return '<tr><td class="mono">'+a.id+'</td><td>'+esc(a.type)+'</td><td>'+esc(a.who)+'</td><td>'+esc(a.detail)+'</td><td><div class="route" style="margin:0">'+a.route.map(n=>'<span class="node'+(n===a.step&&!a.done?' on':'')+'">'+esc(n)+'</span>').join('<span class="arr">→</span>')+'</div></td><td>'+(a.done?'<span class="chip '+(a.done==="Approved"?"green":"rose")+'">'+a.done+'</span>':'<span class="chip amber">'+esc(a.step)+'</span>')+'</td><td>'+(a.done?'<span class="hint">—</span>': mine? '<button class="btn sm primary" data-approve="'+a.id+'">Approve</button> <button class="btn sm danger" data-return="'+a.id+'">Return</button>' : '<span class="hint">Waiting on '+esc(a.step)+'</span>')+'</td></tr>'; }).join("")
   + '</tbody></table></div><p class="hint" style="margin:10px 0 0">'+(state.role==="ops"?"Operations Staff can see routed items but approvals sit with managers, admins and HR in this sample configuration.":"Approvals you take are written to the audit log with who, what and when.")+'</p></div>';
 },
+
+future1(){
+  const orders = (D.facilitiesOrders || []).filter(o => state.facFilter === "All" || o.status === state.facFilter);
+  return '<div class="page-head"><div><span class="chip amber" style="margin-bottom:6px">Phase 2 Roadmap Preview · Illustrative Sample</span><h1>Facilities &amp; <span class="serif">Space Ops</span></h1><p class="lead">Planned Phase 2 module built on the same modular core, RBAC, and audit log—extending Heron Ops Hub to campus work orders, vendor dispatch, and room scheduling.</p></div></div>'
+  + '<div class="grid g-kpi">'
+  + kpi("Open work orders", (D.facilitiesOrders||[]).filter(o=>o.status!=="Completed").length, "Sample campus queue", "teal")
+  + kpi("High priority", (D.facilitiesOrders||[]).filter(o=>o.priority==="High").length, "4-hour dispatch target", "amber")
+  + kpi("Room bookings", (D.roomBookings||[]).length, "Shared spaces next 14d", "indigo")
+  + kpi("Shared core", "100%", "Reuses SSO, RBAC & audit", "green")
+  + '</div>'
+  + '<div class="card" style="margin-top:16px">'
+  + '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px">'
+  + '<h2 style="margin:0">Campus Work Orders (Sample)</h2>'
+  + '<div style="display:flex;gap:6px;flex-wrap:wrap">'
+  + ["All","Open","Scheduled","Completed"].map(f=>'<button class="btn sm '+(state.facFilter===f?"primary":"")+'" data-fac-filter="'+f+'">'+f+'</button>').join("")
+  + '</div></div>'
+  + '<div class="table-wrap"><table><thead><tr><th>ID</th><th>Site &amp; Area</th><th>Issue</th><th>Priority</th><th>Status</th><th>Assigned</th><th>Scheduled</th></tr></thead><tbody>'
+  + orders.map(o=>'<tr><td class="mono">'+o.id+'</td><td><strong>'+esc(o.site)+'</strong><div class="hint">'+esc(o.area)+'</div></td><td>'+esc(o.issue)+'</td><td><span class="chip '+(o.priority==="High"?"rose":o.priority==="Normal"?"amber":"teal")+'">'+o.priority+'</span></td><td><span class="chip '+(o.status==="Completed"?"green":o.status==="Scheduled"?"indigo":"amber")+'">'+o.status+'</span></td><td>'+esc(o.assigned)+'</td><td class="mono">'+esc(o.scheduled)+'</td></tr>').join("")
+  + '</tbody></table></div></div>'
+  + '<div class="card" style="margin-top:16px"><h2>Shared Space &amp; Room Bookings (Sample)</h2><div class="table-wrap"><table><thead><tr><th>Space</th><th>Date</th><th>Time</th><th>Host</th><th>Status</th></tr></thead><tbody>'
+  + (D.roomBookings||[]).map(b=>'<tr><td><strong>'+esc(b.room)+'</strong></td><td class="mono">'+esc(b.date)+'</td><td class="mono">'+esc(b.time)+'</td><td>'+esc(b.host)+'</td><td><span class="chip '+(b.status==="Confirmed"?"green":"amber")+'">'+esc(b.status)+'</span></td></tr>').join("")
+  + '</tbody></table></div></div>';
+},
+future2(){
+  const amt = Number(state.poSimAmt) || 0;
+  const route = amt < 500 ? ["Requester","School Admin","PO Issued"]
+              : amt < 2500 ? ["Requester","School Admin","Finance Review","PO Issued"]
+              : ["Requester","School Admin","Finance Review","Executive Director","PO Issued"];
+  const tierLabel = amt < 500 ? "Tier 1 (< $500): Single-step School Admin approval"
+                  : amt < 2500 ? "Tier 2 ($500 – $2,499): School Admin + Finance budget verification"
+                  : "Tier 3 ($2,500+): Full School Admin + Finance + Executive sign-off";
+  return '<div class="page-head"><div><span class="chip amber" style="margin-bottom:6px">Phase 2 Roadmap Preview · Illustrative Sample</span><h1>Purchasing &amp; <span class="serif">Requisitions</span></h1><p class="lead">Planned Phase 2 module leveraging the Phase 1 dynamic approval engine for dollar-threshold routing, GL budget checks, and vendor PO tracking.</p></div></div>'
+  + '<div class="card" style="margin-bottom:16px"><h2>Interactive Approval-Threshold Simulator</h2><p class="hint" style="margin-top:-4px">Test how the shared approval engine routes requisitions by dollar threshold before Phase 2 buildout.</p>'
+  + '<div style="display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin:12px 0">'
+  + '<div><label for="poAmt" style="display:block;font-size:12px;font-weight:600;margin-bottom:4px">Requisition Amount (USD)</label><input id="poAmt" type="number" min="10" max="50000" step="50" value="'+amt+'" style="padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;width:180px"></div>'
+  + '<div><label for="poCat" style="display:block;font-size:12px;font-weight:600;margin-bottom:4px">Budget Category</label><select id="poCat" style="padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px">'
+  + ["Instructional Tech","Classroom Supplies","Software Subscriptions","Network Infrastructure"].map(c=>'<option'+(state.poSimCat===c?' selected':'')+'>'+c+'</option>').join("")
+  + '</select></div>'
+  + '<button class="btn sm primary" id="poSimBtn">Recalculate Route</button>'
+  + '</div>'
+  + '<div class="route" style="margin:10px 0">'+route.map((n,i)=>'<span class="node'+(i===1?' on':'')+'">'+esc(n)+'</span>').join('<span class="arr">→</span>')+'</div>'
+  + '<div class="hint"><strong>'+esc(tierLabel)+'</strong> · Category: '+esc(state.poSimCat)+' · All approvals logged to immutable audit trail.</div></div>'
+  + '<div class="card"><h2>Sample Purchase Requisitions &amp; Budget Checks</h2><div class="table-wrap"><table><thead><tr><th>Req ID</th><th>Item</th><th>GL Code</th><th>Amount</th><th>Approval Route</th><th>Budget Check</th><th>Status</th></tr></thead><tbody>'
+  + (D.purchasingReqs||[]).map(r=>'<tr><td class="mono">'+r.id+'</td><td><strong>'+esc(r.item)+'</strong><div class="hint">By '+esc(r.requester)+'</div></td><td class="mono">'+esc(r.gl)+'</td><td class="mono"><strong>$'+r.amount.toLocaleString()+'</strong></td><td>'+esc(r.route)+'</td><td><span class="chip '+(r.budget==="Within Budget"?"green":"amber")+'">'+esc(r.budget)+'</span></td><td><span class="chip '+(r.status==="Approved"?"green":"indigo")+'">'+esc(r.status)+'</span></td></tr>').join("")
+  + '</tbody></table></div></div>';
+},
 admin(){
+  const isSuper = state.role === "super";
   return '<div class="page-head"><div><h1>Users &amp; <span class="serif">Roles</span></h1><p class="lead">User provisioning and permissions driven by Google Workspace: roles map to Google Groups, and disabling a Heron account removes access.</p></div><button class="btn primary" id="provision">+ Provision user</button></div>'
-  + '<div class="grid g-main"><div class="card"><h2>Provisioned users (sample)</h2><div class="table-wrap"><table><thead><tr><th>Name</th><th>Google Group</th><th>Role</th><th>Status</th><th>Last sign-in</th></tr></thead><tbody>'
+  + (!isSuper ? '<div class="card" style="margin-bottom:16px;border-left:4px solid #0E6F73"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div><strong>Read-Only RBAC Preview:</strong> You are currently viewing as <b>'+esc(role().name)+'</b>. Switch to Super Admin to test role provisioning and permission administration.</div><button class="btn sm primary" data-switch-role="super">Switch to Super Admin</button></div></div>' : '') + '<div class="grid g-main"><div class="card"><h2>Provisioned users (sample)</h2><div class="table-wrap"><table><thead><tr><th>Name</th><th>Google Group</th><th>Role</th><th>Status</th><th>Last sign-in</th></tr></thead><tbody>'
   + D.users.map(u=>'<tr><td><strong>'+esc(u.name)+'</strong><div class="hint mono">'+esc(u.email)+'</div></td><td class="mono">'+esc(u.group)+'</td><td>'+esc(u.role)+'</td><td><span class="chip '+(u.status==="Active"?"green":u.status==="Invited"?"amber":"rose")+'">'+u.status+'</span></td><td>'+esc(u.last)+'</td></tr>').join("")
   + '</tbody></table></div></div>'
   + '<div class="card"><h2>Audit log</h2><ul class="timeline">'+D.audit.map(a=>'<li><div class="t-what">'+esc(a.what)+'</div><div class="t-when">'+esc(a.when)+' · '+esc(a.who)+'</div></li>').join("")+'</ul></div></div>'
