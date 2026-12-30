@@ -239,3 +239,5 @@ mark{background:#FFF1B8;padding:0 2px;border-radius:3px}
 
 /* s3c-extra */
 .nav-item[disabled], .nav-item.future, .badge-p2, .sidebar .muted, .sidebar small { color: #CBD5E1 !important; opacity: 1 !important; } .badge, .pill, .tag { color: #0F172A; }
+
+.amber.chip { color: #7C4D08 !important; }
