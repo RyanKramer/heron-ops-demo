@@ -21,7 +21,7 @@
 </div>
 
 <div class="app">
-  <aside class="sidebar" aria-label="Primary">
+  <aside class="sidebar collapsed" aria-label="Primary">
     <div class="brand">
       <div class="brand-mark" aria-hidden="true">
         <svg viewBox="0 0 32 32" width="30" height="30"><rect width="32" height="32" rx="9" fill="#0E6F73"/><path d="M6 20c6-1 9-6 11-12 1 5 4 8 9 9-4 3-9 4-13 3l-3 4z" fill="#F6F4EE"/></svg>
@@ -32,14 +32,14 @@
       </div>
     </div>
 
-    <nav class="nav" id="nav" aria-label="Modules"></nav>
+    <nav class="nav" id="nav" aria-label="Modules"><div class="nav-group">Workspace</div><button class="nav-item" data-view="overview" aria-current="page"><span class="nav-ico" aria-hidden="true">◧</span>Overview</button><div class="nav-group">Modules</div><button class="nav-item" data-view="support"><span class="nav-ico" aria-hidden="true">◎</span>Staff Support<span class="nav-badge">5</span></button><button class="nav-item" data-view="qa"><span class="nav-ico" aria-hidden="true">✦</span>Policy Q&amp;A</button><button class="nav-item" data-view="forms"><span class="nav-ico" aria-hidden="true">⇄</span>Forms Migration</button><button class="nav-item" data-view="approvals"><span class="nav-ico" aria-hidden="true">✓</span>Approvals<span class="nav-badge">3</span></button><div class="nav-group">Future modules</div><button class="nav-item" data-view="future1"><span class="nav-ico" aria-hidden="true">⌂</span>Facilities (future)<span class="nav-badge">P2</span></button><button class="nav-item" data-view="future2"><span class="nav-ico" aria-hidden="true">▤</span>Purchasing (future)<span class="nav-badge">P2</span></button><div class="nav-group">Administration</div><button class="nav-item" data-view="admin"><span class="nav-ico" aria-hidden="true">⚙</span>Users &amp; Roles</button><button class="nav-item" data-view="arch"><span class="nav-ico" aria-hidden="true">☁</span>GCP Architecture</button></nav>
 
     <div class="sidebar-foot">
       <div class="sso-card">
         <div class="sso-g" aria-hidden="true">G</div>
         <div>
           <div class="sso-title">Google Workspace SSO</div>
-          <div class="sso-sub" id="ssoEmail">—</div>
+          <div class="sso-sub" id="ssoEmail">admin.c@heron-sample (Google)</div>
         </div>
       </div>
       <div class="gcp-pill"><span aria-hidden="true">☁</span> Runs in Heron-owned Google Cloud (US)</div>
@@ -52,13 +52,13 @@
       <div class="crumb" id="crumb">Overview</div>
       <div class="role-switch" role="group" aria-labelledby="roleLabel">
         <span class="role-label" id="roleLabel">View as</span>
-        <div class="role-pills" id="rolePills"></div>
+        <div class="role-pills" id="rolePills"><button class="role-pill" data-role="teacher" aria-pressed="false">Teacher</button><button class="role-pill" data-role="ops" aria-pressed="false">Operations Staff</button><button class="role-pill" data-role="admin" aria-pressed="true">School Admin</button><button class="role-pill" data-role="super" aria-pressed="false">Super Admin</button></div>
       </div>
     </header>
 
     <main id="main" tabindex="-1">
-      <div class="role-banner" id="roleBanner" aria-live="polite"></div>
-      <section id="view" aria-live="polite"></section>
+      <div class="role-banner" id="roleBanner" aria-live="polite"><span class="chip indigo">RBAC</span> Signed in as <b>Sample School Admin</b> · role <b>School Admin</b> — Approves routed requests for their school, sees school-level queues, SLA performance and audit history. <span class="hint">Switch roles above to see how permissions change the menu and actions.</span></div>
+      <section id="view" aria-live="polite"><div class="page-head"><div><h1>Good morning, <span class="serif">School Admin</span></h1><p class="lead">One modular workspace for Heron staff operations: staff support, policy answers with citations, and structured workflows that replace scattered Google Forms.</p></div><button class="btn primary" data-go="support">+ New staff-support request</button></div><div class="grid g4"><div class="card kpi"><div class="kpi-l">Open requests</div><div class="kpi-v">5</div><div class="kpi-s ">Across sample queues</div></div><div class="card kpi"><div class="kpi-l">At SLA risk</div><div class="kpi-v">1</div><div class="kpi-s warn">≥ 85% of SLA window used</div></div><div class="card kpi"><div class="kpi-l">Pending approvals</div><div class="kpi-v">3</div><div class="kpi-s ">Routed by the approval engine</div></div><div class="card kpi"><div class="kpi-l">Forms migrated</div><div class="kpi-v">4 <small style="font-size:15px;color:var(--muted)">/ 20</small></div><div class="kpi-s ">Illustrative migration progress</div></div></div><div class="grid g-main" style="margin-top:16px"><div class="card"><h2>Modules</h2><div class="grid g3"><div class="card mod tint"><span class="chip teal" style="margin-bottom:6px">Initial module</span><h3>◎ Staff Support</h3><div class="hint" style="margin-bottom:10px">Structured request queue with SLA tracking and a clear status workflow.</div><button class="btn sm" data-go="support">Open →</button></div><div class="card mod tint"><span class="chip teal" style="margin-bottom:6px">Included</span><h3>✦ Policy Q&amp;A</h3><div class="hint" style="margin-bottom:10px">Answers grounded in approved policies — every answer cites its source section.</div><button class="btn sm" data-go="qa">Open →</button></div><div class="card mod tint"><span class="chip teal" style="margin-bottom:6px">Up to 20</span><h3>⇄ Forms Migration</h3><div class="hint" style="margin-bottom:10px">Google Forms rebuilt as validated workflows with approvals and audit trails.</div><button class="btn sm" data-go="forms">Open →</button></div></div><h2 style="margin-top:18px">Future modules</h2><p class="hint" style="margin-top:-4px">Added in later phases by mutual written agreement, reusing the core provisioning, permissions and approval engine.</p><div class="grid g3"><div class="card mod tint"><span class="chip amber" style="margin-bottom:6px">Phase 2 Preview</span><h3>⌂ Facilities</h3><div class="hint" style="margin-bottom:10px">Work orders &amp; room scheduling</div><button class="btn sm" data-go="future1">Preview →</button></div><div class="card mod tint"><span class="chip amber" style="margin-bottom:6px">Phase 2 Preview</span><h3>▤ Purchasing</h3><div class="hint" style="margin-bottom:10px">Requisitions &amp; budget checks</div><button class="btn sm" data-go="future2">Preview →</button></div><div class="card mod locked"><span class="chip lock">Phase 2+</span><h3>＋ Your module</h3><div class="hint">Co-designed with Heron staff</div></div></div></div><div class="card indigo"><h2>Design-approval gate</h2><div class="steps" style="flex-direction:column"><div class="step done" style="border-top:0;border-left:3px solid var(--teal);padding:4px 0 8px 12px"><div class="step-n">Step 1 · complete</div><div class="step-t">Discovery workshops</div><div class="hint">Sample workflows mapped with staff</div></div><div class="step done" style="border-top:0;border-left:3px solid var(--teal);padding:4px 0 8px 12px"><div class="step-n">Step 2 · complete</div><div class="step-t">Written system design</div><div class="hint">Architecture, data model, roles</div></div><div class="step cur" style="border-top:0;border-left:3px solid var(--indigo);padding:4px 0 8px 12px"><div class="step-n">Step 3 · in review</div><div class="step-t">UI design &amp; clickable prototype</div><div class="hint">This prototype illustrates the review</div></div><div class="step todo" style="border-top:0;border-left:3px solid var(--line);padding:4px 0 8px 12px"><div class="step-n">Step 4</div><div class="step-t">Heron written approval</div><div class="hint">Build is authorized only after approval</div></div><div class="step todo" style="border-top:0;border-left:3px solid var(--line);padding:4px 0 8px 12px"><div class="step-n">Step 5</div><div class="step-t">Build, test, pilot, handoff</div><div class="hint">In Heron-owned Google Cloud</div></div></div><button class="btn sm" data-go="arch">View GCP architecture →</button></div></div></section>
     </main>
 
     <footer class="foot">
